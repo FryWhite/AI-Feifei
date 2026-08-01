@@ -14,6 +14,8 @@ python -m http.server 8000
 
 ## GitHub Pages 发布
 
+当前生产仓库：`FryWhite/AI-Feifei`。首次 Pages 发布于 2026-08-01 启用。
+
 1. 把整个项目推送到 GitHub，默认分支使用 `main`。
 2. 进入仓库 `Settings → Pages`，在 `Build and deployment` 中选择 `GitHub Actions`。
 3. 推送 `web/` 或工作流变更后，`.github/workflows/deploy-pages.yml` 会先运行测试，再发布 `web/`。
