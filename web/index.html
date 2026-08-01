@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff4f9">
+    <meta name="description" content="菲菲 Fry，你的专属 AI 网页宠物">
+    <title>菲菲 Fry · AI 网页宠物</title>
+    <link rel="icon" href="assets/images/app_icon.jpg">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="pet-panel" aria-labelledby="pet-title">
+        <header class="brand-row">
+          <div>
+            <p class="eyebrow">AI WEB PET</p>
+            <h1 id="pet-title">菲菲 <span>Fry</span></h1>
+          </div>
+          <button id="open-settings" class="icon-button" type="button" aria-label="打开 API 设置">⚙</button>
+        </header>
+
+        <button id="pet-button" class="pet-stage" type="button" aria-label="点击菲菲播放互动动画">
+          <span class="pet-glow" aria-hidden="true"></span>
+          <img id="pet-image" src="assets/actions/idle/idle_0.png" alt="菲菲">
+          <span class="touch-hint">轻轻点我一下 ✦</span>
+        </button>
+
+        <div class="pet-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connection-status">在线 · 等你来聊天</span>
+        </div>
+      </section>
+
+      <section class="chat-panel" aria-labelledby="chat-title">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">CHAT WITH FEIFEI</p>
+            <h2 id="chat-title">今天想聊点什么？</h2>
+          </div>
+          <button id="clear-chat" class="text-button" type="button">清空对话</button>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <article class="message assistant welcome-message">
+            <div class="avatar">菲</div>
+            <div class="bubble">诶嘿～我已经在这里等你啦！点击我会有反应，也可以直接和我说说话。</div>
+          </article>
+        </div>
+
+        <p id="chat-note" class="chat-note" role="status"></p>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="chat-input">给菲菲发送消息</label>
+          <textarea id="chat-input" rows="2" maxlength="4000" placeholder="和菲菲说点什么吧…" required></textarea>
+          <button id="send-button" class="send-button" type="submit">发送</button>
+        </form>
+        <p class="privacy-hint">你的 Key 只保存在当前浏览器中，消息直接发送到 DeepSeek。</p>
+      </section>
+    </main>
+
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <header>
+          <div>
+            <p class="eyebrow">PRIVATE SETTINGS</p>
+            <h2>连接 DeepSeek</h2>
+          </div>
+          <button id="close-settings" class="icon-button" type="button" aria-label="关闭设置">×</button>
+        </header>
+
+        <label for="api-key">DeepSeek API Key</label>
+        <div class="key-field">
+          <input id="api-key" name="api-key" type="password" autocomplete="off" placeholder="sk-…">
+          <button id="toggle-key" class="text-button" type="button">显示</button>
+        </div>
+        <label class="remember-row">
+          <input id="remember-key" type="checkbox">
+          <span>记住此设备</span>
+        </label>
+        <p class="settings-help">默认只保留到当前浏览器会话结束。勾选后会长期保存在这台设备的浏览器中，请勿在公共设备使用。</p>
+
+        <div class="settings-actions">
+          <button id="clear-key" class="danger-button" type="button">清除 Key</button>
+          <button class="primary-button" type="submit">保存并开始聊天</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
