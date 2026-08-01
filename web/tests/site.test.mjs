@@ -18,4 +18,5 @@ test('GitHub Pages workflow publishes the web directory', async () => {
   assert.match(workflow, /actions\/upload-pages-artifact/);
   assert.match(workflow, /path: web/);
   assert.match(workflow, /actions\/deploy-pages/);
+  assert.match(workflow, /enablement: true/);
 });
