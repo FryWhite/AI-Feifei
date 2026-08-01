@@ -6,6 +6,9 @@ on:
     paths:
       - "web/**"
       - ".github/workflows/deploy-pages.yml"
+  schedule:
+    # GitHub cron cannot express a permanent 5h55m interval; 5h is stricter.
+    - cron: "0 */5 * * *"
   workflow_dispatch:
 
 permissions:

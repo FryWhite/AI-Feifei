@@ -21,6 +21,8 @@ python -m http.server 8000
 3. 推送 `web/` 或工作流变更后，`.github/workflows/deploy-pages.yml` 会先运行测试，再发布 `web/`。
 4. 发布地址通常是 `https://<用户名>.github.io/<仓库名>/`。
 
+工作流还会按 UTC 时间每 5 小时重新测试并部署一次。GitHub Pages 本身不会休眠；此计划任务用于定期验证和刷新发布产物。
+
 ## Key 与隐私
 
 - Key 默认写入 `sessionStorage`，关闭浏览器会话后清除。
